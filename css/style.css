@@ -1,0 +1,250 @@
+/* ---------- Base (mobile first) ---------- */
+@font-face { font-family: "Libre Baskerville"; font-weight: 400; font-display: swap; src: url("../fonts/libre-baskerville-400.woff2") format("woff2"); }
+@font-face { font-family: "Libre Baskerville"; font-weight: 700; font-display: swap; src: url("../fonts/libre-baskerville-700.woff2") format("woff2"); }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Libre Baskerville", Baskerville, Georgia, serif;
+  background: #fff;
+  color: #000;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+img { display: block; }
+a { color: inherit; text-decoration: none; }
+
+/* ---------- Header ---------- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 80px;
+  margin: 0 24px;
+  border-bottom: 1px solid #e5e5e5;
+}
+.logo { width: 113px; height: 32px; }
+.header-link {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #7d7d7d;
+}
+.header-link:hover { color: #000; }
+/* line goes edge to edge on small screens */
+@media (max-width: 1199px) {
+  .header { margin: 0; padding: 0 24px; }
+}
+
+/* ---------- Gallery ----------
+   Each card sets:  --h  height in px
+                    --t  column on tablet
+                    --d  column on desktop
+   The grid has 1px rows, so cards stack like masonry. */
+.gallery {
+  --gap: 24;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 1px;
+  grid-auto-flow: row dense;
+  padding: 24px 24px 0;
+}
+.card {
+  position: relative;
+  display: block;
+  grid-column: 1;
+  grid-row-end: span calc(var(--h) + var(--gap));
+  height: calc(var(--h) * 1px);
+  overflow: hidden;
+  color: #fff;
+}
+.card img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0) 40%, rgba(0,0,0,.8));
+}
+.card:hover img { transform: scale(1.04); }
+.card-text {
+  position: absolute;
+  z-index: 1;
+  left: 32px;
+  max-width: 232px;
+  bottom: 32px;
+}
+.card-text strong { display: block; font-size: 24px; line-height: 29px; }
+.card-text span { display: block; margin-top: 7px; font-size: 13px; color: rgba(255,255,255,.75); }
+
+/* ---------- Slideshow: mobile ---------- */
+.slide-page { display: flex; flex-direction: column; min-height: 100vh; }
+.slide { flex: 1; padding: 24px 24px 40px; }
+
+.art { position: relative; }
+.painting { position: relative; height: 280px; }
+.painting > img { width: 100%; height: 100%; object-fit: cover; }
+.view-button {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 40px;
+  padding: 0 16px;
+  background: rgba(0,0,0,.75);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.view-button:hover { background: rgba(80,80,80,.85); }
+.caption {
+  position: relative;
+  width: calc(100% - 48px);
+  margin-top: -70px;
+  padding: 24px 24px 16px 0;
+  background: #fff;
+}
+.caption h1 { font-size: 24px; line-height: 30px; }
+.caption p { margin-top: 8px; font-size: 13px; color: #7d7d7d; }
+.artist { width: 64px; height: 64px; margin-left: 16px; object-fit: cover; }
+
+.info { position: relative; padding-top: 72px; isolation: isolate; }
+.year {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  font-size: 100px;
+  font-weight: 700;
+  line-height: 1;
+  color: #f3f3f3;
+}
+.description { font-size: 14px; font-weight: 700; line-height: 28px; color: #7d7d7d; }
+.source {
+  display: inline-block;
+  margin-top: 40px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: underline;
+  color: #7d7d7d;
+}
+.source:hover { color: #000; }
+
+.player {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  min-height: 72px;
+  padding: 12px 24px;
+  border-top: 1px solid #e5e5e5;
+}
+.progress { position: absolute; left: 0; top: -1px; height: 1px; background: #000; }
+.player h2 { font-size: 14px; }
+.player p { margin-top: 6px; font-size: 10px; color: #555; }
+.arrows { display: flex; flex-shrink: 0; gap: 24px; }
+.arrows img { width: 16px; height: 15px; }
+.arrows a:hover { opacity: .5; }
+.arrows .disabled { opacity: .15; }
+
+/* ---------- Full image view ---------- */
+.viewer-page { max-width: none; background: #111; }
+.viewer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-height: 100vh;
+  padding: 24px;
+}
+.viewer img { max-width: 100%; max-height: calc(100vh - 100px); }
+.close {
+  align-self: flex-end;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.close:hover { opacity: .6; }
+
+/* ---------- Tablet ---------- */
+@media (min-width: 700px) {
+  .header { height: 89px; padding: 0 40px; }
+  .header-link { font-size: 12px; letter-spacing: 2.5px; }
+
+  .gallery {
+    --gap: 40;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+    padding: 40px 40px 0;
+  }
+  .card { grid-column: var(--t); }
+
+  .slide { padding: 40px 40px 56px; }
+  .art { height: 624px; }
+  .painting { width: 475px; max-width: 85%; height: 560px; }
+  .view-button { top: auto; bottom: 16px; }
+  .caption {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 45%;
+    margin: 0;
+    padding: 0 0 48px 48px;
+  }
+  .caption h1 { font-size: 48px; line-height: 56px; }
+  .caption p { margin-top: 24px; font-size: 15px; }
+  .artist {
+    position: absolute;
+    left: min(505px, 72%);
+    top: 496px;
+    width: 128px;
+    height: 128px;
+    margin: 0;
+  }
+  .info { max-width: 460px; margin-left: auto; padding-top: 140px; }
+  .year { font-size: 180px; top: 16px; }
+
+  .player { min-height: 96px; padding: 16px 40px; }
+  .player h2 { font-size: 18px; }
+  .player p { font-size: 13px; }
+  .arrows { gap: 40px; }
+  .arrows img { width: 26px; height: 24px; }
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 1100px) {
+  .gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .card { grid-column: var(--d); }
+}
+
+@media (min-width: 1200px) {
+  .header { height: 129px; margin: 0 40px; padding: 0; }
+  .logo { width: 170px; height: 48px; }
+  .header-link { font-size: 14px; letter-spacing: 3px; }
+
+  .slide {
+    display: grid;
+    grid-template-columns: min(885px, calc(100% - 370px)) minmax(0, 350px);
+    align-content: start;
+    padding: 100px 40px 75px;
+  }
+  .art { height: 624px; }
+  .caption { left: 410px; right: auto; width: auto; min-width: 250px; max-width: 340px; padding: 0 0 64px 65px; }
+  .caption h1 { font-size: 56px; line-height: 64px; }
+  .caption p { font-size: 16px; }
+  .artist { left: 505px; }
+  .info { max-width: none; margin: 0; padding-top: 116px; }
+  .year { top: -30px; right: auto; left: 0; font-size: min(200px, 13.9vw); }
+  .source { margin-top: 90px; }
+}
